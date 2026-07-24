@@ -11,21 +11,56 @@
       "raw_value": 27.4,
       "value": 27.4,
       "unit": "celsius",
-      "quality": "valid"
+      "quality": "valid",
+      "calibration_id": null
     },
     {
       "channel": "air_relative_humidity",
       "raw_value": 68.2,
       "value": 68.2,
       "unit": "percent",
-      "quality": "valid"
+      "quality": "valid",
+      "calibration_id": null
     },
     {
       "channel": "solution_temperature",
       "raw_value": 2048,
       "value": 23.1,
       "unit": "celsius",
-      "quality": "estimated"
+      "quality": "estimated",
+      "calibration_id": "cal-ntc-001"
+    },
+    {
+      "channel": "solution_ph",
+      "raw_value": 1880,
+      "value": 6.18,
+      "unit": "ph",
+      "quality": "not_calibrated",
+      "calibration_id": null
+    },
+    {
+      "channel": "solution_tds",
+      "raw_value": 1420,
+      "value": 735,
+      "unit": "ppm",
+      "quality": "estimated",
+      "calibration_id": "cal-tds-001"
+    },
+    {
+      "channel": "reservoir_level",
+      "raw_value": 2500,
+      "value": 72,
+      "unit": "percent",
+      "quality": "estimated",
+      "calibration_id": "cal-level-001"
+    },
+    {
+      "channel": "relative_light",
+      "raw_value": 3100,
+      "value": 84,
+      "unit": "percent",
+      "quality": "estimated",
+      "calibration_id": "cal-light-001"
     }
   ]
 }

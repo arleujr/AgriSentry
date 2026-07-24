@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrisentry.dev/contracts/mqtt/v1/command.schema.json",
+  "title": "AgriSentry MQTT Command v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "command_id",
+    "device_id",
+    "created_at",
+    "expires_at",
+    "actuator_id",
+    "action",
+    "parameters",
+    "issued_by"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "command_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "device_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{1,62}[a-z0-9])?$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "expires_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "actuator_id": {
+      "type": "string",
+      "enum": [
+        "circulation_pump",
+        "ventilation_fan",
+        "grow_light"
+      ]
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "set_state",
+        "pulse",
+        "set_mode"
+      ]
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "boolean"
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "automatic",
+            "disabled"
+          ]
+        }
+      }
+    },
+    "issued_by": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "set_state"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "required": [
+              "state"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "pulse"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "required": [
+              "duration_seconds"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "set_mode"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "required": [
+              "mode"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

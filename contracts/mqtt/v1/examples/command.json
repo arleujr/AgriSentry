@@ -1,0 +1,14 @@
+{
+  "protocol_version": "1.0",
+  "command_id": "5df8045d-f854-469a-a59c-8d925077c65f",
+  "device_id": "hydro-lab-node-01",
+  "created_at": "2026-07-24T16:01:00Z",
+  "expires_at": "2026-07-24T16:01:30Z",
+  "actuator_id": "ventilation_fan",
+  "action": "set_state",
+  "parameters": {
+    "state": true
+  },
+  "issued_by": "user:arleu",
+  "reason": "Manual dashboard test"
+}

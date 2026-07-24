@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrisentry.dev/contracts/mqtt/v1/command-ack.schema.json",
+  "title": "AgriSentry MQTT Command Acknowledgement v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "ack_id",
+    "command_id",
+    "device_id",
+    "observed_at",
+    "actuator_id",
+    "status",
+    "reported_state"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "ack_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "command_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "device_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{1,62}[a-z0-9])?$"
+    },
+    "observed_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "actuator_id": {
+      "type": "string",
+      "enum": [
+        "circulation_pump",
+        "ventilation_fan",
+        "grow_light"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "received",
+        "executed",
+        "rejected",
+        "failed"
+      ]
+    },
+    "reported_state": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "error_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 80
+    },
+    "error_message": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "protocol_version": "1.0",
+  "event_id": "e484adbb-e787-4fa7-b0fb-d9e1dc3703ef",
+  "device_id": "hydro-lab-node-01",
+  "sequence": 2,
+  "observed_at": "2026-07-24T16:01:05Z",
+  "firmware_version": "2.0.0-alpha.1",
+  "status": "online",
+  "uptime_seconds": 125,
+  "wifi_rssi_dbm": -58,
+  "free_memory_bytes": 84240,
+  "offline_queue_size": 0,
+  "actuators": [
+    {
+      "actuator_id": "circulation_pump",
+      "mode": "automatic",
+      "desired_state": false,
+      "reported_state": false,
+      "blocked": false,
+      "block_reason": null
+    },
+    {
+      "actuator_id": "ventilation_fan",
+      "mode": "manual",
+      "desired_state": true,
+      "reported_state": true,
+      "blocked": false,
+      "block_reason": null
+    },
+    {
+      "actuator_id": "grow_light",
+      "mode": "automatic",
+      "desired_state": false,
+      "reported_state": false,
+      "blocked": false,
+      "block_reason": null
+    }
+  ]
+}

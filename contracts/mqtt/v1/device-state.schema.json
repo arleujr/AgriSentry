@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrisentry.dev/contracts/mqtt/v1/device-state.schema.json",
+  "title": "AgriSentry MQTT Device State v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "event_id",
+    "device_id",
+    "sequence",
+    "observed_at",
+    "firmware_version",
+    "status",
+    "uptime_seconds",
+    "wifi_rssi_dbm",
+    "free_memory_bytes",
+    "offline_queue_size",
+    "actuators"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "device_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{1,62}[a-z0-9])?$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observed_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "firmware_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "booting",
+        "online",
+        "offline",
+        "degraded",
+        "maintenance"
+      ]
+    },
+    "uptime_seconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "wifi_rssi_dbm": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": -120,
+      "maximum": 0
+    },
+    "free_memory_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "offline_queue_size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actuators": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "actuator_id",
+          "mode",
+          "desired_state",
+          "reported_state",
+          "blocked",
+          "block_reason"
+        ],
+        "properties": {
+          "actuator_id": {
+            "type": "string",
+            "enum": [
+              "circulation_pump",
+              "ventilation_fan",
+              "grow_light"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "automatic",
+              "disabled"
+            ]
+          },
+          "desired_state": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "reported_state": {
+            "type": "boolean"
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "block_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200
+          }
+        }
+      }
+    }
+  }
+}
