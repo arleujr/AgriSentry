@@ -1,0 +1,31 @@
+{
+  "protocol_version": "1.0",
+  "event_id": "7d30ef8f-7835-4f38-a687-e530195891ad",
+  "device_id": "hydro-lab-node-01",
+  "sequence": 1,
+  "observed_at": "2026-07-24T16:00:00Z",
+  "firmware_version": "2.0.0-alpha.1",
+  "readings": [
+    {
+      "channel": "air_temperature",
+      "raw_value": 27.4,
+      "value": 27.4,
+      "unit": "celsius",
+      "quality": "valid"
+    },
+    {
+      "channel": "air_relative_humidity",
+      "raw_value": 68.2,
+      "value": 68.2,
+      "unit": "percent",
+      "quality": "valid"
+    },
+    {
+      "channel": "solution_temperature",
+      "raw_value": 2048,
+      "value": 23.1,
+      "unit": "celsius",
+      "quality": "estimated"
+    }
+  ]
+}
